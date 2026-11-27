@@ -5,7 +5,7 @@ import { Header } from './components/header/header';
 import { Actividades } from './components/actividades/actividades';
 
 @Component({
-  imports: [RouterOutlet, Header, Footer, Actividades],
+  imports: [RouterOutlet, Header, Footer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
