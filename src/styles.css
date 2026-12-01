@@ -1,2 +1,52 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
+:root{
+    --color-principalRojo: #d15854;
+    --color-principalRojo-oscuro: #9e4542;
+    --color-actividad-libre: #2d7a46;
+
+    --color-fondo-principal: #F5F5F5;
+    --color-fondo-tarjetas: #d9d9d9;
+    --color-fondo-header: #e2e2e2;
+    --color-fondo-footer: #ffffff;
+
+    --color-inputs: #cccccc;
+    --color-texto-principal: #333333;
+    --color-texto-secundario: #fefefe;
+}
+
+html, body{
+    height: 100%;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--color-texto-principal);
+    background-color: var(--color-fondo-principal);
+}
+
+.btn-AceptarCancelar{
+    background-color: var(--color-principalRojo);
+    color: var(--color-texto-secundario);
+    padding: 8px 30px;
+    font-weight: bold;
+}
+
+.btn-AceptarCancelar:hover{
+    background-color: var(--color-principalRojo-oscuro);
+}
+
+.btn-navegacion{
+    color: var(--color-principalRojo);
+    cursor: pointer;
+    padding: 4px;
+}
+
+.btn-navegacion:hover{
+    color: var(--color-principalRojo-oscuro);
+}
+
+.formulario-input{
+    background-color: var(--color-inputs);
+    padding: 10px 16px;
+    color: var(--color-texto-principal);
+    font-size: 18px;
+}
