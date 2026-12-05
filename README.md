@@ -9,13 +9,13 @@ Interfaz web desarrollada en **Angular** para Tablet/Laptop orientada a la gesti
 | Tecnología / Herramienta | Versión |
 |---|---|
 | **Angular / Angular CLI** | `22.2.0` / `22.2.3` |
-| **TypeScript** | `~6.0.2` |
+| **TypeScript** | `6.0.2` |
 | **Bootstrap** | `5.3.9` |
 
 ## Puesta en marcha en local
 1. Clonar el repositorio y entrar en el proyecto:
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
+   git clone https://github.com/annessuarez/4VGym
    cd 4VGym
    ```
 2. Instalar dependencias:
