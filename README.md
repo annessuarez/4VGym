@@ -1,59 +1,70 @@
-# 4VGym
+# 4V GYM - Aplicación de Gestión de Actividades y Monitores
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+Interfaz web desarrollada en **Angular** para Tablet/Laptop orientada a la gestión de **actividades** y **monitores** del gimnasio **4V GYM**, siguiendo el diseño de Figma y la especificación OpenAPI del proyecto.
 
-## Development server
+---
 
-To start a local development server, run:
+## Entorno de desarrollo
 
-```bash
-ng serve
+| Tecnología / Herramienta | Versión |
+|---|---|
+| **Angular / Angular CLI** | `22.2.0` / `22.2.3` |
+| **TypeScript** | `~6.0.2` |
+| **Bootstrap** | `5.3.9` |
+
+## Puesta en marcha en local
+1. Clonar el repositorio y entrar en el proyecto:
+   ```bash
+   git clone <URL_DEL_REPOSITORIO>
+   cd 4VGym
+   ```
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+3. Arrancar el servidor de desarrollo:
+   ```bash
+   ng serve
+   ```
+   Abrir en el navegador: `http://localhost:4200/`
+
+### Comandos útiles
+- **Compilar el proyecto:** `ng build`
+- **Ejecutar tests:** `ng test`
+
+---
+
+### Estructura de carpetas actual
+
+```text
+4VGym/
+├── .github/workflows/
+│   └── build-check.yml        # Workflow de GitHub Actions (CI)
+├── public/img/                # Iconos SVG exportados desde Figma
+└── src/
+    ├── styles.css             # Import de Bootstrap, variables :root y clases globales
+    └── app/
+        ├── app.config.ts      # Providers globales (Router + HttpClient)
+        ├── app.routes.ts      # Rutas (/actividades, /monitores)
+        ├── models/            # Clases de datos (Monitor, Activity, ActivityType)
+        ├── services/          # Servicios (MonitorService con CRUD y datos de prueba)
+        └── components/
+            ├── header/        # Cabecera fija con logo y título 4V GYM
+            ├── footer/        # Barra de navegación inferior fija con estado activo
+            ├── actividades/   # Vista de gestión de actividades (en desarrollo)
+            ├── monitores/     # Vista principal de monitores (en desarrollo)
+            └── monitor-card/  # Tarjeta reutilizable de monitor (input/output)
 ```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Integración Continua (GitHub Actions)
 
-## Code scaffolding
+El repositorio incluye un flujo automático de verificación en `.github/workflows/build-check.yml` (**Verificar Compilación Angular**):
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Cuándo se ejecuta:** En cada `push` a cualquier rama y en cada `pull_request` hacia `main`.
+- **Qué comprueba:** Configura Node.js `24.21.0`, instala dependencias limpias con `npm ci` y compila la aplicación con `npx ng build`.
+- **Gestión automática de errores con Issues:**
+  - Si la compilación **falla**, el workflow crea (si no existe) la etiqueta `build-error` y abre automáticamente un **Issue** asignado al autor del commit con la rama, el SHA y el enlace al log del error (si ya hay un Issue abierto, añade un comentario con el nuevo fallo).
+  - Cuando un commit posterior vuelve a **compilar correctamente**, el workflow comenta y **cierra automáticamente** los Issues abiertos con la etiqueta `build-error`.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
