@@ -1,0 +1,15 @@
+.tarjeta-monitor{
+    background-color: var(--color-fondo-tarjetas);
+    width: 260px;
+    min-height: 290px;
+}
+
+.icono-accion{
+    width: 24px;
+    height: 24px;
+}
+
+.icono-usuario{
+    width: 90px;
+    height: 90px;
+}

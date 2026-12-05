@@ -1,0 +1,20 @@
+<div class="tarjeta-monitor p-3 d-flex flex-column align-items-center text-center">
+    <div class="d-flex justify-content-between w-100 mb-2">
+        <button type="button" class="btn p-0 border-0 bg-transparent" (click)="onClickBorrar()">
+            <img src="img/btn-eliminar.svg" alt="Eliminar monitor" class="icono-accion">
+        </button>
+        <button type="button" class="btn p-0 border-0 bg-transparent" (click)="onClickEditar()">
+            <img src="img/btn-editar.svg" alt="Editar monitor" class="icono-accion">
+        </button>
+    </div>
+
+    @if (monitor().photo){
+        <img [src]="monitor().photo" [alt]="monitor().name" class="icono-usuario rounded-circle mb-3">
+    }@else {
+        <img src="img/icono-usuario.svg" alt="Avatar monitor" class="icono-usuario mb-3">
+    }
+
+    <p class="mb-2 fw-medium">{{monitor().name}}</p>
+    <p class="mb-2 text-break">{{monitor().email}}</p>
+    <p class="mb-0">{{monitor().phone}}</p>
+</div>
