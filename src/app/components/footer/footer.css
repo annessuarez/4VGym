@@ -1,0 +1,18 @@
+.pagina-footer{
+    height: 80px;
+}
+
+.footer-opcion{
+    color: var(--color-texto-inactivo);
+    font-size: 24px;
+    border-top: 5px solid transparent;
+}
+
+.footer-opcion.active{
+    color: var(--color-principal-rojo);
+    border-top-color: var(--color-principal-rojo);
+}
+
+.footer-icon{
+    height:45px;
+}

@@ -1,1 +1,27 @@
-<p>footer works!</p>
+<footer class="pagina-footer fixed-bottom bg-white border-top">
+  <nav class="d-flex w-100 h-100">
+    <a routerLink="/actividades" routerLinkActive="active" (click)="cambiarOpcion('actividades')" 
+        class="footer-opcion d-flex align-items-center justify-content-center gap-3 flex-fill text-decoration-none">
+
+        @if (opcionActiva() == 'actividades'){
+            <img src="img/icono-calendario-rojo.svg" alt="Actividades seleccionado" class="footer-icon">
+        } @else {
+            <img src="img/icono-calendario-gris.svg" alt="Actividades sin seleccionar" class="footer-icon">
+        }
+
+        <p class="m-0">ACTIVIDADES</p>
+    </a>
+
+    <a routerLink="/monitores" routerLinkActive="active" (click)="cambiarOpcion('monitores')"
+        class="footer-opcion d-flex align-items-center justify-content-center gap-3 flex-fill text-decoration-none">
+
+        @if (opcionActiva() == 'monitores'){
+            <img src="img/icono-monitores-rojo.svg" alt="Monitores seleccionado" class="footer-icon">
+        }@else {
+            <img src="img/icono-monitores-gris.svg" alt="Monitores sin seleccionar" class="footer-icon">
+        }
+
+        <p class="m-0">MONITORES</p>
+    </a>
+  </nav>
+</footer>

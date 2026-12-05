@@ -1,14 +1,13 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
 :root{
-    --color-principalRojo: #d15854;
-    --color-principalRojo-oscuro: #9e4542;
+    --color-principal-rojo: #d15854;
+    --color-principal-rojo-oscuro: #9e4542;
     --color-actividad-libre: #2d7a46;
 
     --color-fondo-principal: #F5F5F5;
     --color-fondo-tarjetas: #d9d9d9;
     --color-fondo-header: #e2e2e2;
-    --color-fondo-footer: #ffffff;
 
     --color-inputs: #cccccc;
     --color-texto-principal: #333333;
@@ -25,24 +24,24 @@ html, body{
 }
 
 .btn-AceptarCancelar{
-    background-color: var(--color-principalRojo);
+    background-color: var(--color-principal-rojo);
     color: var(--color-texto-secundario);
     padding: 8px 30px;
     font-weight: bold;
 }
 
 .btn-AceptarCancelar:hover{
-    background-color: var(--color-principalRojo-oscuro);
+    background-color: var(--color-principal-rojo-oscuro);
 }
 
 .btn-navegacion{
-    color: var(--color-principalRojo);
+    color: var(--color-principal-rojo);
     cursor: pointer;
     padding: 4px;
 }
 
 .btn-navegacion:hover{
-    color: var(--color-principalRojo-oscuro);
+    color: var(--color-principal-rojo-oscuro);
 }
 
 .formulario-input{
