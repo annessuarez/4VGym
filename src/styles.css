@@ -13,6 +13,7 @@
     --color-inputs: #cccccc;
     --color-texto-principal: #333333;
     --color-texto-secundario: #fefefe;
+    --color-texto-inactivo: #6B6B6B;
 }
 
 html, body{

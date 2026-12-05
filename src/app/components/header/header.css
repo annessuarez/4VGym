@@ -1,0 +1,16 @@
+.pagina-header{
+    background-color: var(--color-fondo-header);
+    height: 90px;
+}
+
+.pagina-header-logo{
+    height: 65px;
+    position: absolute;
+    left: 24px;
+}
+
+.pagina-header-titulo{
+    color: var(--color-principalRojo);
+    font-size: 48px;
+    font-weight: bold;
+}
