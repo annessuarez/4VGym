@@ -1,0 +1,40 @@
+import { Injectable } from '@angular/core';
+import { Monitor } from '../models/MonitorModel';
+
+
+@Injectable({
+    providedIn: 'root'
+})
+
+export class MonitorService {
+    monitores: Monitor[] = [
+        new Monitor(1, 'Anne Suarez', 'anne@gmail.com', '643231413', ''),
+        new Monitor(2, 'Cla Al-Gareeb', 'cla@gmail.com', '643231413', ''),
+        new Monitor(3, 'Markel Salvador', 'markel@gmail.com', '643231413', ''),
+    ];
+
+    listaMonitores(): Monitor[]{
+        return this.monitores;
+    }
+
+    agregarMonitor(monitor: Monitor){
+        this.monitores.push(monitor);
+    } 
+
+    editarMonitor(monitorEditado: Monitor){
+        for (let i = 0; i < this.monitores.length; i++){
+            if (this.monitores[i].id == monitorEditado.id){
+                this.monitores[i] = monitorEditado;
+            }
+        }
+    }
+
+    borrarMonitor(id: number){
+        for (let i = 0; i < this.monitores.length; i++){
+            if (this.monitores[i].id == id){
+                this.monitores.splice(i, 1); //ANNE: borra 1 elemento en la posicion i 
+                break;
+            }
+        }
+    }
+}
