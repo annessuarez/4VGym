@@ -1,1 +1,45 @@
-<p>monitores works!</p>
+<div class="container py-4">
+    <div class="row justify-content-center mb-3">
+        <div class="col-10 col-md-7">
+            <div class="input-group buscador-monitores rounded shadow-sm">
+                <span class="input-group-text border-0 bg-transparent">
+                    <img src="img/icono-buscar.svg" alt="Buscar" class="icono-buscar">
+                </span>
+                <input type="text" class="form-control border-0 bg-transparent shadow-none"
+                placeholder="Buscar monitor por nombre..." [formControl]="buscador"
+                (input)="filtrarMonitores()">
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn p-0 border-0 bg-transparent" 
+        (click)="abrirNuevoMonitor()">
+            <img src="img/btn-añadir.svg" alt="Añadir monitor" class="icono-agregar">
+        </button>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-center gap-4">
+            <button type="button" class="btn p-0 border-0 bg-transparent" 
+            (click)="monitorPrevio()" [disabled]="indiceMonitor() == 0">
+                <img src="img/btn-navegacion-izquierda.svg" alt="Anterior" class="icono-flecha">        
+            </button>
+        
+            <div class="d-flex justify-content-center gap-4 flex-wrap">
+                @for (monitor of mostrarMonitores(); track $index) {
+                    <app-monitor-card [monitor]="monitor" 
+                    (editarClick)="abrirEditarMonitor($event)"
+                    (borrarClick)="borrarMonitor($event)">
+                    </app-monitor-card>
+                }
+                @if (mostrarMonitores().length == 0) {
+                    <p class="text-muted m-0">No se han encontrado monitores</p>
+                }
+        </div>
+
+        <button type="button" class="btn p-0 border-0 bg-transparent"
+        (click)="monitorSiguiente()" [disabled]="indiceMonitor() + 3 >= monitoresFiltrados().length">
+            <img src="img/btn-navegacion-derecha.svg" alt="Siguiente" class="icono-flecha">
+        </button>      
+    </div>
+</div>

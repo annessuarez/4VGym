@@ -1,0 +1,20 @@
+.buscador-monitores{
+    background-color: var(--color-fondo-tarjetas);
+    border: 1px solid var(--color-principal-rojo);
+    height: 45px;
+}
+
+.icono-buscar{
+    width: 20px;
+    height: 20px;
+}
+
+.icono-agregar{
+    width: 60px;
+    height: 60px;
+}
+
+.icono-flecha{
+    width: 45px;
+    height: 45px;
+}
