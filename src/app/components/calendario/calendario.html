@@ -1,0 +1,15 @@
+<div class="calendario-caja bg-white rounded-3 shadow-sm p-2">
+  <mat-calendar
+    [selected]="fechaSeleccionada()"
+    (selectedChange)="seleccionarFecha($event)"
+  ></mat-calendar>
+
+  <div class="d-flex gap-2 px-2 pb-2">
+    <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" (click)="onClickCancelar()">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary btn-sm flex-fill" (click)="onClickAplicar()">
+      Apply
+    </button>
+  </div>
+</div>
