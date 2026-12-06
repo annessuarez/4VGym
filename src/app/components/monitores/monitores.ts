@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Monitor } from '../../models/MonitorModel';
 import { MonitorService } from '../../services/monitor-service';
 import { MonitorModal } from '../monitor-modal/monitor-modal';
+import { ActivityService } from '../../services/activity-service';
 
 @Component({
   imports: [MonitorCard, ReactiveFormsModule, MonitorModal],
@@ -19,7 +20,7 @@ export class Monitores {
   mostrarModal = signal(false);
   monitorSeleccionado = signal<Monitor | null>(null);
 
-  constructor(private monitorService: MonitorService){}
+  constructor(private monitorService: MonitorService, private activityService: ActivityService){}
 
   ngOnInit(){
     this.cargarMonitores();
@@ -67,6 +68,10 @@ export class Monitores {
   }
 
   borrarMonitor(monitorSeleccionado : Monitor){
+    if (this.activityService.monitorTieneActividades(monitorSeleccionado.id)) {
+      alert('No se puede borrar este monitor porque tiene actividades asignadas.');
+      return;
+    }
     this.monitorService.borrarMonitor(monitorSeleccionado.id);
     this.cargarMonitores();
   }
