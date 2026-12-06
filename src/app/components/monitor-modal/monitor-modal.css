@@ -1,0 +1,15 @@
+.modal-fondo {
+  background-color: var(--color-fondo-modal);
+}
+
+.avatar-modal {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+}
+
+.btn-foto-mas {
+  color: var(--color-principal-rojo);
+  font-size: 28px;
+  line-height: 28px;
+}

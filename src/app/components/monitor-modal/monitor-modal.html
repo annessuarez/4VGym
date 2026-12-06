@@ -1,0 +1,78 @@
+<div class="modal d-block modal-fondo" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow rounded-0 p-5">
+      <div class="d-flex justify-content-center align-items-end gap-2 mb-4">
+        @if (monitorForm.value.photo) {
+          <img [src]="monitorForm.value.photo" alt="Avatar monitor" class="avatar-modal rounded-circle"/>
+        } @else {
+          <img src="img/icono-usuario.svg" alt="Avatar monitor" class="avatar-modal" />
+        }
+
+        <button
+          type="button" class="btn p-0 border-0 bg-transparent btn-foto-mas fw-bold" (click)="mostrarOcultarFoto()"
+          title="Añadir URL de foto"> +
+        </button>
+      </div>
+
+      <form [formGroup]="monitorForm" (ngSubmit)="onClickAceptar()" class="mx-auto w-75">
+        @if (mostrarFoto()) {
+          <div class="mb-3">
+            <input type="url" class="form-control border-0 rounded-3 formulario-input" formControlName="photo"
+              placeholder="URL de la foto (opcional)"/>
+          </div>
+        }
+
+        <div class="mb-3">
+          <input type="text" class="form-control border-0 rounded-3 formulario-input" 
+          formControlName="name" placeholder="Nombre"/>
+
+          @if (name?.invalid && (name?.dirty || name?.touched)) {
+            <div class="alert alert-danger py-1 px-2 mt-1 mb-0">
+              @if (name?.hasError('required')) {
+                <div>El nombre es obligatorio</div>
+              }
+            </div>
+          }
+
+        </div>
+        <div class="mb-3">
+          <input type="email" class="form-control border-0 rounded-3 formulario-input"
+            formControlName="email" placeholder="Email"/>
+
+          @if (email?.invalid && (email?.dirty || email?.touched)) {
+            <div class="alert alert-danger py-1 px-2 mt-1 mb-0">
+              @if (email?.hasError('required')) {
+                <div>El email es obligatorio</div>
+              }
+              @if (email?.hasError('email')) {
+                <div>El formato del email no es válido</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <input type="text" class="form-control border-0 rounded-3 formulario-input"
+            formControlName="phone" placeholder="Telefono"/>
+
+          @if (phone?.invalid && (phone?.dirty || phone?.touched)) {
+            <div class="alert alert-danger py-1 px-2 mt-1 mb-0">
+              @if (phone?.hasError('required')) {
+                <div>El teléfono es obligatorio</div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="d-flex justify-content-center gap-4 mt-4">
+          <button type="submit" class="btn rounded-pill border-0 btn-AceptarCancelar"
+            [disabled]="monitorForm.invalid"> ACEPTAR </button>
+
+          <button type="button" class="btn rounded-pill border-0 btn-AceptarCancelar" (click)="onClickCancelar()">
+            CANCELAR
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
