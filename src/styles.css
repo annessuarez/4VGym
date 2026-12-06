@@ -33,6 +33,7 @@ html, body{
 
 .btn-AceptarCancelar:hover{
     background-color: var(--color-principal-rojo-oscuro);
+    color: white;
 }
 
 .btn-navegacion{

@@ -3,7 +3,9 @@ import { ActivityType } from '../models/ActivityTypeModel';
 import { Activity } from '../models/ActivityModel';
 import { MonitorService } from './monitor-service';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class ActivityService {
     tiposActividad: ActivityType[] = [
         new ActivityType('Spinning', 1, 1),
