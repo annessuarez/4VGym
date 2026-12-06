@@ -3,9 +3,10 @@ import { MonitorCard } from '../monitor-card/monitor-card';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Monitor } from '../../models/MonitorModel';
 import { MonitorService } from '../../services/monitor-service';
+import { MonitorModal } from '../monitor-modal/monitor-modal';
 
 @Component({
-  imports: [MonitorCard, ReactiveFormsModule],
+  imports: [MonitorCard, ReactiveFormsModule, MonitorModal],
   selector: 'app-monitores',
   styleUrl: './monitores.css',
   templateUrl: './monitores.html',
@@ -15,6 +16,8 @@ export class Monitores {
   monitoresFiltrados = signal<Monitor[]>([]);
   indiceMonitor = signal(0);
   buscador = new FormControl('');
+  mostrarModal = signal(false);
+  monitorSeleccionado = signal<Monitor | null>(null);
 
   constructor(private monitorService: MonitorService){}
 
@@ -69,10 +72,27 @@ export class Monitores {
   }
 
   abrirNuevoMonitor(){
-    console.log('Abrir nuevo monitor');
+    this.monitorSeleccionado.set(null);
+    this.mostrarModal.set(true);
   }
 
   abrirEditarMonitor(monitor: Monitor){
-    console.log('Abrir editar monitor: ', monitor);
+    this.monitorSeleccionado.set(monitor);
+    this.mostrarModal.set(true);
+  }
+
+  guardarMonitor(monitor: Monitor) {
+    if (monitor.id == 0) {
+      this.monitorService.agregarMonitor(monitor);
+    } else {
+      this.monitorService.editarMonitor(monitor);
+    }
+    this.cargarMonitores();
+    this.cerrarModal();
+  }
+
+  cerrarModal() {
+    this.mostrarModal.set(false);
+    this.monitorSeleccionado.set(null);
   }
 }

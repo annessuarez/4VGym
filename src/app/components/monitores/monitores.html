@@ -42,4 +42,12 @@
             <img src="img/btn-navegacion-derecha.svg" alt="Siguiente" class="icono-flecha">
         </button>      
     </div>
+    
+    @if (mostrarModal()) {
+        <app-monitor-modal
+            [monitorEditar]="monitorSeleccionado()"
+            (guardarClick)="guardarMonitor($event)"
+            (cancelarClick)="cerrarModal()">
+        </app-monitor-modal>
+    }
 </div>

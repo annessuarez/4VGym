@@ -18,6 +18,13 @@ export class MonitorService {
     }
 
     agregarMonitor(monitor: Monitor){
+        let nuevoId = 1;
+        for (let m of this.monitores) {
+            if (m.id >= nuevoId) {
+                nuevoId = m.id + 1;
+            }
+        }
+        monitor.id = nuevoId;
         this.monitores.push(monitor);
     } 
 
