@@ -1,0 +1,43 @@
+<div class="modal d-block modal-fondo" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow rounded-0 p-5">
+
+      <div class="mx-auto w-75">
+        <div class="mb-4">
+          <select class="form-select border-0 rounded-3 formulario-input" 
+          [formControl]="tipoControl" (change)="alCambiarTipo()">
+            <option value="">Tipo Actividad</option>
+            @for (tipo of tiposActividad; track $index) {
+              <option [value]="tipo.id">{{ tipo.name }}</option>
+            }
+          </select>
+        </div>
+
+        @for (control of monitorControls(); track $index) {
+          <div class="mb-3">
+            <select class="form-select border-0 rounded-3 formulario-input"[formControl]="control">
+              <option value="">Monitor {{ $index + 1 }}</option>
+              @for (monitor of monitoresDisponibles; track $index) {
+                <option [value]="monitor.id">{{ monitor.name }}</option>
+              }
+            </select>
+          </div>
+        }
+
+        @if (hayMonitoresRepetidos()) {
+          <div class="alert alert-danger py-1 px-2 mt-2 mb-3">
+            No puedes seleccionar el mismo monitor dos veces.
+          </div>
+        }
+
+        <div class="d-flex justify-content-center gap-4 mt-5">
+          <button type="button" class="btn rounded-pill border-0 btn-AceptarCancelar"
+            [disabled]="!formularioValido()" (click)="onClickAceptar()">ACEPTAR </button>
+
+          <button type="button" class="btn rounded-pill border-0 btn-AceptarCancelar" 
+          (click)="onClickCancelar()"> CANCELAR </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
