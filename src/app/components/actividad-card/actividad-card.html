@@ -1,0 +1,45 @@
+<div class="d-flex align-items-center w-100">
+<div class="bloque-horario text-center pe-3 fw-medium">
+    <p class="m-0">{{ horaInicio() }}</p>
+    <p class="m-0">{{ horaFin() }}</p>
+</div>
+
+@if (actividad() != null){
+    <div class="tarjeta-actividad tarjeta-ocupada flex-grow-1 d-flex align-items-center justify-content-between px-4 py-3">
+        <div class="d-flex align-items-center gap-4">
+            @for (monitor of actividad()!.monitors; track $index) {
+                <div class="d-flex flex-column align-items-center text-center">
+                @if (monitor.photo) {
+                    <img [src]="monitor.photo" [alt]="monitor.name" class="icono-monitor rounded-circle mb-1">
+                } @else {
+                    <img src="img/icono-usuario.svg" [alt]="monitor.name" class="icono-monitor mb-1">
+                }
+                <span class="nombre-monitor">{{ monitor.name }}</span>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="d-flex align-items-center gap-4">
+        <img [src]="obtenerIconoActividad()" [alt]="actividad()!.activity_type.name" class="icono-tipo-actividad">
+    </div>
+
+    <div class="d-flex flex-column justify-content-between align-items-center gap-4">
+        <button type="button" class="btn p-0 border-0 bg-transparent" (click)="onClickBorrar()">
+            <img src="img/btn-eliminar.svg" alt="Eliminar actividad" class="icono-accion">
+        </button>
+
+        <button type="button" class="btn p-0 border-0 bg-transparent" (click)="onClickEditar()">
+            <img src="img/btn-editar.svg" alt="Editar actividad" class="icono-accion">
+        </button>
+    </div> 
+     
+} @else {
+    <div class="tarjeta-actividad tarjeta-libre flex-grow-1 position-relative d-flex align-items-center justify-content-center">
+        <span class="texto-free fw-bold">FREE</span>
+
+        <button type="button" class="btn p-0 border-0 bg-transparent position-absolute top-0 end-0 m-2" (click)="onClickAgregar()">
+            <img src="img/btn-agregar.svg" alt="Añadir actividad" class="icono-agregar">
+        </button>
+    </div>
+}
+</div>

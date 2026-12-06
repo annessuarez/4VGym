@@ -1,0 +1,47 @@
+.bloque-horario{
+    width: 80px;
+    font-size: 20px;
+}
+
+.tarjeta-actividad{
+    height: 140px;
+}
+
+.tarjeta-ocupada{
+    background-color: var(--color-fondo-tarjetas);
+}
+
+.tarjeta-libre{
+    background-color: var(--color-actividad-libre);
+}
+
+.texto-free{
+    color: var( --color-texto-secundario);
+    font-size: 28px;
+}
+
+.icono-monitor{
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+}
+
+.nombre-monitor{
+    color: var(--color-principal-rojo);
+    font-size: 14px;
+}
+
+.icono-tipo-actividad{
+    width: 70px;
+    height: 70px;
+}
+
+.icono-accion{
+    width: 24px;
+    height: 24px;
+}
+
+.icono-agregar{
+    width: 36px;
+    height: 36px;
+}
