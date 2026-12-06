@@ -18,7 +18,7 @@
                 </div>
             }
         </div>
-    </div>
+    
     <div class="d-flex align-items-center gap-4">
         <img [src]="obtenerIconoActividad()" [alt]="actividad()!.activity_type.name" class="icono-tipo-actividad">
     </div>
@@ -31,8 +31,9 @@
         <button type="button" class="btn p-0 border-0 bg-transparent" (click)="onClickEditar()">
             <img src="img/btn-editar.svg" alt="Editar actividad" class="icono-accion">
         </button>
+    </div>
     </div> 
-     
+
 } @else {
     <div class="tarjeta-actividad tarjeta-libre flex-grow-1 position-relative d-flex align-items-center justify-content-center">
         <span class="texto-free fw-bold">FREE</span>
