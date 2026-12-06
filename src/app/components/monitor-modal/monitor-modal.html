@@ -40,7 +40,7 @@
             formControlName="email" placeholder="Email"/>
 
           @if (email?.invalid && (email?.dirty || email?.touched)) {
-            <div class="alert alert-danger py-1 px-2 mt-1 mb-0">
+            <div class="alert alert-danger py-1 px-2 mt-2 mb-0">
               @if (email?.hasError('required')) {
                 <div>El email es obligatorio</div>
               }
@@ -55,13 +55,16 @@
           <input type="text" class="form-control border-0 rounded-3 formulario-input"
             formControlName="phone" placeholder="Telefono"/>
 
-          @if (phone?.invalid && (phone?.dirty || phone?.touched)) {
-            <div class="alert alert-danger py-1 px-2 mt-1 mb-0">
-              @if (phone?.hasError('required')) {
-                <div>El teléfono es obligatorio</div>
-              }
-            </div>
-          }
+            @if (phone?.invalid && (phone?.dirty || phone?.touched)) {
+              <div class="alert alert-danger py-1 px-2 mt-2 mb-0">
+                @if (phone?.hasError('required')) {
+                  <div>El teléfono es obligatorio</div>
+                }
+                @if (phone?.hasError('pattern')) {
+                  <div>El teléfono debe tener exactamente 9 dígitos</div>
+                }
+              </div>
+            }
         </div>
 
         <div class="d-flex justify-content-center gap-4 mt-4">

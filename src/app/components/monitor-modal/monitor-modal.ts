@@ -19,7 +19,7 @@ export class MonitorModal {
   monitorForm = new FormGroup({
     name: new FormControl('', Validators.required),
     email: new FormControl('', [Validators.required, Validators.email]),
-    phone: new FormControl('', Validators.required),
+    phone: new FormControl('', [Validators.required, Validators.pattern('^[0-9]{9}$')]),
     photo: new FormControl(''),
   });
 
@@ -34,7 +34,7 @@ export class MonitorModal {
       this.monitorForm = new FormGroup({
         name: new FormControl(monitor.name, Validators.required),
         email: new FormControl(monitor.email, [Validators.required, Validators.email]),
-        phone: new FormControl(monitor.phone, Validators.required),
+        phone: new FormControl(monitor.phone, [Validators.required, Validators.pattern('^[0-9]{9}$')]),
         photo: new FormControl(foto),
       });
 
