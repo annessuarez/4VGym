@@ -1,0 +1,10 @@
+.icono-flecha {
+  width: 45px;
+  height: 45px;
+}
+
+.titulo-fecha {
+  color: var(--color-texto-inactivo);
+  font-size: 32px;
+  letter-spacing: 2px;
+}
