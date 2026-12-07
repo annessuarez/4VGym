@@ -4,6 +4,7 @@ import { ActivityService } from '../../services/activity-service';
 import { ActividadCard } from '../actividad-card/actividad-card';
 import { ActividadModal } from '../actividad-modal/actividad-modal';
 import { Calendario } from '../calendario/calendario';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-actividades',
@@ -12,6 +13,8 @@ import { Calendario } from '../calendario/calendario';
   styleUrl: './actividades.css',
 })
 export class Actividades {
+  private subscriptionUpdate: Subscription | null = null;
+
   nombresMeses: string[] = [
     'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
     'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
@@ -32,11 +35,19 @@ export class Actividades {
   horaFinModal = signal('');
 
   constructor(private activityService: ActivityService) {
-    
   }
 
   ngOnInit() {
     this.cargarActividades();
+    this.subscriptionUpdate = this.activityService.changesOnActividades.subscribe(() =>{
+      this.cargarActividades();
+    });
+  }
+
+  ngOnDestroy() {
+    if (this.subscriptionUpdate != null) {
+      this.subscriptionUpdate.unsubscribe();
+    }
   }
 
   obtenerFechaTexto(): string {
@@ -105,13 +116,11 @@ export class Actividades {
     } else {
       this.activityService.editarActividad(actividad);
     }
-    this.cargarActividades();
     this.cerrarModal();
   }
 
   borrarActividad(actividad: Activity) {
     this.activityService.borrarActividad(actividad.id);
-    this.cargarActividades();
   }
 
   cerrarModal() {

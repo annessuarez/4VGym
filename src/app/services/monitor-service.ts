@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Monitor } from '../models/MonitorModel';
+import { Observable, ReplaySubject } from 'rxjs';
 
 
 @Injectable({
@@ -7,11 +8,18 @@ import { Monitor } from '../models/MonitorModel';
 })
 
 export class MonitorService {
+    updateSubject: ReplaySubject<any> = new ReplaySubject();
+    changesOnMonitores: Observable<any> = this.updateSubject.asObservable();
+
     monitores: Monitor[] = [
         new Monitor(1, 'Anne Suarez', 'anne@gmail.com', '643231413', ''),
         new Monitor(2, 'Cla Al-Gareeb', 'cla@gmail.com', '643231413', ''),
         new Monitor(3, 'Markel Salvador', 'markel@gmail.com', '643231413', ''),
     ];
+
+    notifyUpdateMonitores(data:any){
+        this.updateSubject.next(data);
+    }
 
     listaMonitores(): Monitor[]{
         return this.monitores;
@@ -26,6 +34,7 @@ export class MonitorService {
         }
         monitor.id = nuevoId;
         this.monitores.push(monitor);
+        this.notifyUpdateMonitores(null);
     } 
 
     editarMonitor(monitorEditado: Monitor){
@@ -34,6 +43,7 @@ export class MonitorService {
                 this.monitores[i] = monitorEditado;
             }
         }
+        this.notifyUpdateMonitores(null);
     }
 
     borrarMonitor(id: number){
@@ -43,5 +53,6 @@ export class MonitorService {
                 break;
             }
         }
+        this.notifyUpdateMonitores(null);
     }
 }

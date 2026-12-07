@@ -2,11 +2,15 @@ import { Injectable } from '@angular/core';
 import { ActivityType } from '../models/ActivityTypeModel';
 import { Activity } from '../models/ActivityModel';
 import { MonitorService } from './monitor-service';
+import { Observable, ReplaySubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ActivityService {
+    updateSubject: ReplaySubject<any> = new ReplaySubject();
+    changesOnActividades: Observable<any> = this.updateSubject.asObservable();
+
     tiposActividad: ActivityType[] = [
         new ActivityType('Spinning', 1, 1),
         new ActivityType('BodyPump', 2, 2),
@@ -25,6 +29,10 @@ export class ActivityService {
             new Activity(this.tiposActividad[1], [monitores[0], monitores[1]], hoy + 'T17:30:00', hoy + 'T19:00:00',2),
             ];
         }
+    }
+
+    notifyUpdateActividades(data:any){
+        this.updateSubject.next(data);
     }
 
     obtenerFechaTexto(fecha: Date): string {
@@ -68,6 +76,7 @@ export class ActivityService {
         }
         actividad.id = nuevoId;
         this.actividades.push(actividad);
+        this.notifyUpdateActividades(null);
     }
 
     editarActividad(actividadEditada: Activity) {
@@ -76,6 +85,7 @@ export class ActivityService {
                 this.actividades[i] = actividadEditada;
             }
         }
+        this.notifyUpdateActividades(null);
     }
 
     borrarActividad(id: number) {
@@ -85,6 +95,7 @@ export class ActivityService {
                 break;
             }
         }
+        this.notifyUpdateActividades(null);
     }
 
     monitorTieneActividades(monitorId: number): boolean {

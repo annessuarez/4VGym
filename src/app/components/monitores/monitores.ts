@@ -5,6 +5,7 @@ import { Monitor } from '../../models/MonitorModel';
 import { MonitorService } from '../../services/monitor-service';
 import { MonitorModal } from '../monitor-modal/monitor-modal';
 import { ActivityService } from '../../services/activity-service';
+import { Subscription } from 'rxjs';
 
 @Component({
   imports: [MonitorCard, ReactiveFormsModule, MonitorModal],
@@ -20,10 +21,21 @@ export class Monitores {
   mostrarModal = signal(false);
   monitorSeleccionado = signal<Monitor | null>(null);
 
+  private subscriptionUpdate: Subscription | null = null;
+
   constructor(private monitorService: MonitorService, private activityService: ActivityService){}
 
   ngOnInit(){
     this.cargarMonitores();
+    this.subscriptionUpdate = this.monitorService.changesOnMonitores.subscribe(() =>{
+      this.cargarMonitores();
+    });
+  }
+
+  ngOnDestroy(){
+    if (this.subscriptionUpdate != null){
+      this.subscriptionUpdate.unsubscribe();
+    }
   }
 
   cargarMonitores(){
@@ -73,7 +85,6 @@ export class Monitores {
       return;
     }
     this.monitorService.borrarMonitor(monitorSeleccionado.id);
-    this.cargarMonitores();
   }
 
   abrirNuevoMonitor(){
@@ -92,7 +103,6 @@ export class Monitores {
     } else {
       this.monitorService.editarMonitor(monitor);
     }
-    this.cargarMonitores();
     this.cerrarModal();
   }
 
