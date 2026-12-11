@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "Anne Suárez",
+        "email": "anne@gmail.com",
+        "phone": "123456789",
+        "photo": ""
+    },
+    {
+        "id": 2,
+        "name": "Cla Al-Gareeb",
+        "email": "cla@gmail.com",
+        "phone": "987654321",
+        "photo": ""
+    },
+    {
+        "id": 3,
+        "name": "Markel Salvador",
+        "email": "markel@gmail.com",
+        "phone": "741852963",
+        "photo": ""
+    }
+]
