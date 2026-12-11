@@ -21,8 +21,8 @@ export class ActividadModal {
   guardarClick = output<Activity>();
   cancelarClick = output<void>();
 
-  tiposActividad: ActivityType[] = [];
-  monitoresDisponibles: Monitor[] = [];
+  tiposActividad= signal<ActivityType[]>([]);
+  monitoresDisponibles = signal<Monitor[]>([]);
 
   tipoControl = new FormControl('', Validators.required);
   monitorControls = signal<FormControl[]>([]);
@@ -33,9 +33,6 @@ export class ActividadModal {
   ) {}
 
   ngOnInit() {
-    this.tiposActividad = this.activityService.listaTiposActividad();
-    this.monitoresDisponibles = this.monitorService.listaMonitores();
-
     let act = this.actividadEditar();
     if (act != null) {
       this.tipoControl = new FormControl('' + act.activity_type.id, Validators.required);
@@ -51,10 +48,39 @@ export class ActividadModal {
       }
       this.monitorControls.set(controles);
     }
+
+    this.activityService.listaTiposActividad().subscribe({
+      next: (tipos) => {
+        this.tiposActividad.set(tipos);
+        if (act != null) {
+          this.tipoControl.setValue('' + act.activity_type.id);
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar tipos de actividad:', err);
+      },
+    });
+
+    this.monitorService.listaMonitores().subscribe({
+      next: (monitores) => {
+        this.monitoresDisponibles.set(monitores);
+        if (act != null) {
+          const controles = this.monitorControls();
+          for (let i = 0; i < controles.length; i++) {
+            if (i < act.monitors.length) {
+              controles[i].setValue('' + act.monitors[i].id);
+            }
+          }
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar monitores:', err);
+      },
+    });
   }
 
   buscarTipoPorId(idTexto: string): ActivityType | null {
-    for (let tipo of this.tiposActividad) {
+    for (let tipo of this.tiposActividad()) {
       if ('' + tipo.id == idTexto) {
         return tipo;
       }
@@ -63,7 +89,7 @@ export class ActividadModal {
   }
 
   buscarMonitorPorId(idTexto: string): Monitor | null {
-    for (let monitor of this.monitoresDisponibles) {
+    for (let monitor of this.monitoresDisponibles()) {
       if ('' + monitor.id == idTexto) {
         return monitor;
       }

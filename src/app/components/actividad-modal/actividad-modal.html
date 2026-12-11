@@ -7,7 +7,7 @@
           <select class="form-select border-0 rounded-3 formulario-input" 
           [formControl]="tipoControl" (change)="alCambiarTipo()">
             <option value="">Tipo Actividad</option>
-            @for (tipo of tiposActividad; track $index) {
+            @for (tipo of tiposActividad(); track tipo.id) {
               <option [value]="tipo.id">{{ tipo.name }}</option>
             }
           </select>
@@ -17,7 +17,7 @@
           <div class="mb-3">
             <select class="form-select border-0 rounded-3 formulario-input"[formControl]="control">
               <option value="">Monitor {{ $index + 1 }}</option>
-              @for (monitor of monitoresDisponibles; track $index) {
+              @for (monitor of monitoresDisponibles(); track monitor.id) {
                 <option [value]="monitor.id">{{ monitor.name }}</option>
               }
             </select>

@@ -63,9 +63,14 @@ export class Actividades {
   }
 
   cargarActividades() {
-    let fechaTexto = this.obtenerFechaTexto();
-    let lista = this.activityService.listaActividadesPorFecha(fechaTexto);
-    this.actividadesDelDia.set(lista);
+    this.activityService.listaActividadesPorFecha(this.fechaActual()).subscribe({
+      next: (lista) => {
+        this.actividadesDelDia.set(lista);
+      },
+      error: (err) => {
+        console.error('Error al cargar actividades:', err);
+      },
+    });
   }
 
   obtenerActividadDeBloque(horaInicio: string): Activity | null {
@@ -111,16 +116,29 @@ export class Actividades {
   }
 
   guardarActividad(actividad: Activity) {
-    if (actividad.id == 0) {
-      this.activityService.agregarActividad(actividad);
-    } else {
-      this.activityService.editarActividad(actividad);
-    }
-    this.cerrarModal();
+    const peticion =
+      actividad.id == 0
+        ? this.activityService.agregarActividad(actividad)
+        : this.activityService.editarActividad(actividad);
+
+    peticion.subscribe({
+      next: () => {
+        this.cerrarModal();
+      },
+      error: (err) => {
+        const mensaje = err?.error?.description || 'Error al guardar la actividad.';
+        alert(mensaje);
+      },
+    });
   }
 
   borrarActividad(actividad: Activity) {
-    this.activityService.borrarActividad(actividad.id);
+    this.activityService.borrarActividad(actividad.id).subscribe({
+      error: (err) => {
+        const mensaje = err?.error?.description || 'Error al borrar la actividad.';
+        alert(mensaje);
+      },
+    });
   }
 
   cerrarModal() {

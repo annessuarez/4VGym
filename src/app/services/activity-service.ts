@@ -1,35 +1,20 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivityType } from '../models/ActivityTypeModel';
 import { Activity } from '../models/ActivityModel';
-import { MonitorService } from './monitor-service';
-import { Observable, ReplaySubject } from 'rxjs';
+import { ActivityNew } from '../models/ActivityNewModel';
+import { Observable, ReplaySubject, tap} from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ActivityService {
+    private apiUrl = 'http://localhost:3000';
+
     updateSubject: ReplaySubject<any> = new ReplaySubject();
     changesOnActividades: Observable<any> = this.updateSubject.asObservable();
 
-    tiposActividad: ActivityType[] = [
-        new ActivityType('Spinning', 1, 1),
-        new ActivityType('BodyPump', 2, 2),
-        new ActivityType('Pilates', 2, 3),
-    ];
-  
-    actividades: Activity[] = [];
-    
-    constructor(private monitorService: MonitorService) {
-        let hoy = this.obtenerFechaTexto(new Date());
-        let monitores = this.monitorService.listaMonitores();
-
-        if (monitores.length >= 2) {
-            this.actividades = [
-            new Activity(this.tiposActividad[0], [monitores[0]], hoy + 'T10:00:00', hoy + 'T11:30:00',1),
-            new Activity(this.tiposActividad[1], [monitores[0], monitores[1]], hoy + 'T17:30:00', hoy + 'T19:00:00',2),
-            ];
-        }
-    }
+    constructor(private http: HttpClient) {}
 
     notifyUpdateActividades(data:any){
         this.updateSubject.next(data);
@@ -53,59 +38,42 @@ export class ActivityService {
         return anyo + '-' + mes + '-' + dia;
     }
 
-    listaTiposActividad(): ActivityType[] {
-        return this.tiposActividad;
+    obtenerFechaParametro(fecha: Date): string {
+        let anyo = fecha.getFullYear();
+        let mesNumero = fecha.getMonth() + 1;
+        let diaNumero = fecha.getDate();
+
+        let mes = mesNumero < 10 ? '0' + mesNumero : '' + mesNumero;
+        let dia = diaNumero < 10 ? '0' + diaNumero : '' + diaNumero;
+
+        return dia + '-' + mes + '-' + anyo;
     }
 
-    listaActividadesPorFecha(fechaTexto: string): Activity[] {
-        let resultado: Activity[] = [];
-        for (let actividad of this.actividades) {
-            if (actividad.date_start.startsWith(fechaTexto)) {
-                resultado.push(actividad);
-            }
-        }
-        return resultado;
+    listaTiposActividad(): Observable<ActivityType[]> {
+        return this.http.get<ActivityType[]>(`${this.apiUrl}/activity-types`);
     }
 
-    agregarActividad(actividad: Activity) {
-        let nuevoId = 1;
-        for (let a of this.actividades) {
-            if (a.id >= nuevoId) {
-                nuevoId = a.id + 1;
-            }
-        }
-        actividad.id = nuevoId;
-        this.actividades.push(actividad);
-        this.notifyUpdateActividades(null);
+    listaActividadesPorFecha(fecha: Date): Observable<Activity[]> {
+        const params = new HttpParams().set('date', this.obtenerFechaParametro(fecha));
+
+        return this.http.get<Activity[]>(`${this.apiUrl}/activities`, { params });
+    }
+
+    agregarActividad(actividad: Activity): Observable<Activity> {
+        const nuevaActividad = new ActivityNew(actividad.activity_type.id, actividad.monitors.map((m) => m.id), actividad.date_start,
+        actividad.date_end,0);
+
+        return this.http.post<Activity>(`${this.apiUrl}/activities`, nuevaActividad).pipe(tap(() => this.notifyUpdateActividades(null)));
     }
 
     editarActividad(actividadEditada: Activity) {
-        for (let i = 0; i < this.actividades.length; i++) {
-            if (this.actividades[i].id == actividadEditada.id) {
-                this.actividades[i] = actividadEditada;
-            }
-        }
-        this.notifyUpdateActividades(null);
+        const actividadActualizada = new ActivityNew(actividadEditada.activity_type.id, actividadEditada.monitors.map((m) => m.id),
+        actividadEditada.date_start,actividadEditada.date_end,actividadEditada.id);
+
+        return this.http.put<Activity>(`${this.apiUrl}/activities/${actividadEditada.id}`, actividadActualizada).pipe(tap(() => this.notifyUpdateActividades(null)));
     }
 
-    borrarActividad(id: number) {
-        for (let i = 0; i < this.actividades.length; i++) {
-            if (this.actividades[i].id == id) {
-                this.actividades.splice(i, 1);
-                break;
-            }
-        }
-        this.notifyUpdateActividades(null);
-    }
-
-    monitorTieneActividades(monitorId: number): boolean {
-        for (let actividad of this.actividades) {
-            for (let monitor of actividad.monitors) {
-                if (monitor.id == monitorId) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    borrarActividad(id: number): Observable<any> {
+        return this.http.delete(`${this.apiUrl}/activities/${id}`).pipe(tap(() => this.notifyUpdateActividades(null)));
     }
 }
