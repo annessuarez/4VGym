@@ -30,9 +30,9 @@ function validarMonitor(body) {
         return { code: 22, description: 'A valid email is mandatory' };
     }
 
-    const phoneRegex = /^[0-9]{9}$/;
+    const phoneRegex = /^[6789][0-9]{8}$/;
     if (!body.phone || typeof body.phone !== 'string' || !phoneRegex.test(body.phone.trim())) {
-        return { code: 23, description: 'The phone must have 9 digits' };
+        return { code: 23, description: 'El teléfono debe tener 9 dígitos y empezar por 6, 7, 8 o 9' };
     }
 
     return null;
@@ -57,6 +57,12 @@ router.post('/', (req, res) => {
     }
 
     const monitores = leerMonitores();
+
+    const telefonoExiste = monitores.some((m) => m.phone === req.body.phone.trim());
+    if (telefonoExiste) {
+        return res.status(400).json({ code: 25, description: 'Ya existe un monitor con ese teléfono' });
+    }
+
     let nuevoId = 1;
     for (const m of monitores) {
         if (m.id >= nuevoId) {
@@ -93,6 +99,11 @@ router.put('/:monitorId', (req, res) => {
     const errorValidacion = validarMonitor(req.body);
     if (errorValidacion) {
         return res.status(400).json(errorValidacion);
+    }
+
+    const telefonoExiste = monitores.some((m) => m.phone === req.body.phone.trim() && m.id !== monitorId);
+    if (telefonoExiste) {
+        return res.status(400).json({ code: 25, description: 'Ya existe un monitor con ese teléfono' });
     }
 
     const monitorActualizado = {

@@ -52,8 +52,8 @@
         </div>
 
         <div class="mb-4">
-          <input type="text" class="form-control border-0 rounded-3 formulario-input"
-            formControlName="phone" placeholder="Telefono"/>
+          <input type="tel" inputmode="numeric" maxlength="9"class="form-control border-0 rounded-3 formulario-input"
+            formControlName="phone" placeholder="Teléfono"/>
 
             @if (phone?.invalid && (phone?.dirty || phone?.touched)) {
               <div class="alert alert-danger py-1 px-2 mt-2 mb-0">
@@ -61,7 +61,7 @@
                   <div>El teléfono es obligatorio</div>
                 }
                 @if (phone?.hasError('pattern')) {
-                  <div>El teléfono debe tener exactamente 9 dígitos</div>
+                  <div>El teléfono debe tener 9 dígitos y empezar por 6, 7, 8 o 9</div>
                 }
               </div>
             }
