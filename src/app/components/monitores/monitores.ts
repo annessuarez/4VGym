@@ -4,7 +4,6 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Monitor } from '../../models/MonitorModel';
 import { MonitorService } from '../../services/monitor-service';
 import { MonitorModal } from '../monitor-modal/monitor-modal';
-import { ActivityService } from '../../services/activity-service';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -23,37 +22,44 @@ export class Monitores {
 
   private subscriptionUpdate: Subscription | null = null;
 
-  constructor(private monitorService: MonitorService, private activityService: ActivityService){}
+  constructor(private monitorService: MonitorService) {}
 
-  ngOnInit(){
+  ngOnInit() {
     this.cargarMonitores();
-    this.subscriptionUpdate = this.monitorService.changesOnMonitores.subscribe(() =>{
+    this.subscriptionUpdate = this.monitorService.changesOnMonitores.subscribe(() => {
       this.cargarMonitores();
     });
   }
 
-  ngOnDestroy(){
-    if (this.subscriptionUpdate != null){
+  ngOnDestroy() {
+    if (this.subscriptionUpdate != null) {
       this.subscriptionUpdate.unsubscribe();
     }
   }
 
-  cargarMonitores(){
-    this.monitores = this.monitorService.listaMonitores();
-    this.filtrarMonitores();
+  cargarMonitores() {
+    this.monitorService.listaMonitores().subscribe({
+      next: (lista) => {
+        this.monitores = lista;
+        this.filtrarMonitores();
+      },
+      error: (err) => {
+        console.error('Error al cargar monitores:', err);
+      },
+    });
   }
 
-  filtrarMonitores(){
+  filtrarMonitores() {
     let texto = '';
 
-    if(this.buscador.value != null){
+    if (this.buscador.value != null) {
       texto = this.buscador.value.toLowerCase().trim();
     }
 
     let resultado: Monitor[] = [];
 
-    for (let monitor of this.monitores){
-      if (monitor.name.toLowerCase().includes(texto)){
+    for (let monitor of this.monitores) {
+      if (monitor.name.toLowerCase().includes(texto)) {
         resultado.push(monitor);
       }
     }
@@ -62,48 +68,59 @@ export class Monitores {
     this.indiceMonitor.set(0);
   }
 
-  mostrarMonitores(): Monitor[]{
+  mostrarMonitores(): Monitor[] {
     let inicio = this.indiceMonitor();
-    return this.monitoresFiltrados().slice(inicio, inicio + 3); //slice a la lista, no al método
+    return this.monitoresFiltrados().slice(inicio, inicio + 3);
   }
 
-  monitorPrevio(){
-    if (this.indiceMonitor() > 0){
-      this.indiceMonitor.set(this.indiceMonitor() -1);
+  monitorPrevio() {
+    if (this.indiceMonitor() > 0) {
+      this.indiceMonitor.set(this.indiceMonitor() - 1);
     }
   }
 
-  monitorSiguiente(){
-    if (this.indiceMonitor() + 3 < this.monitoresFiltrados().length){
-      this.indiceMonitor.set(this.indiceMonitor() +1);
+  monitorSiguiente() {
+    if (this.indiceMonitor() + 3 < this.monitoresFiltrados().length) {
+      this.indiceMonitor.set(this.indiceMonitor() + 1);
     }
   }
 
-  borrarMonitor(monitorSeleccionado : Monitor){
-    if (this.activityService.monitorTieneActividades(monitorSeleccionado.id)) {
-      alert('No se puede borrar este monitor porque tiene actividades asignadas.');
-      return;
-    }
-    this.monitorService.borrarMonitor(monitorSeleccionado.id);
+  borrarMonitor(monitorSeleccionado: Monitor) {
+    this.monitorService.borrarMonitor(monitorSeleccionado.id).subscribe({
+      error: ({ error }: any) => {
+        alert(
+          error?.description ??
+            'No se puede borrar este monitor porque tiene actividades asignadas.',
+        );
+      },
+    });
   }
 
-  abrirNuevoMonitor(){
+  abrirNuevoMonitor() {
     this.monitorSeleccionado.set(null);
     this.mostrarModal.set(true);
   }
 
-  abrirEditarMonitor(monitor: Monitor){
+  abrirEditarMonitor(monitor: Monitor) {
     this.monitorSeleccionado.set(monitor);
     this.mostrarModal.set(true);
   }
 
   guardarMonitor(monitor: Monitor) {
-    if (monitor.id == 0) {
-      this.monitorService.agregarMonitor(monitor);
-    } else {
-      this.monitorService.editarMonitor(monitor);
-    }
-    this.cerrarModal();
+    const peticion =
+      monitor.id == 0
+        ? this.monitorService.agregarMonitor(monitor)
+        : this.monitorService.editarMonitor(monitor);
+
+    peticion.subscribe({
+      next: () => {
+        this.cerrarModal();
+      },
+      error: (err) => {
+        const mensaje = err?.error?.description || 'Error al guardar el monitor.';
+        alert(mensaje);
+      },
+    });
   }
 
   cerrarModal() {
